@@ -211,6 +211,13 @@ function connectCallSocket() {
   } catch {}
 }
 
+function triggerIncomingCall() {
+  showScreen('incoming');
+  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+    new Notification('Milo is calling', { body: 'Auth PR still has not been pushed', icon: '/milo-mascot.png' });
+  }
+}
+
 function appendUserMessage(text) {
   const wrap = document.createElement('div');
   wrap.className = 'bubble-user-wrap';
@@ -219,7 +226,15 @@ function appendUserMessage(text) {
   document.getElementById('thread').appendChild(wrap);
   const reply = document.createElement('div');
   reply.className = 'bubble agent';
-  reply.textContent = 'Got it. I will watch it and call if anything slips.';
+  const ringMatch = text.match(/ring me in (\d+)/i);
+  if (ringMatch) {
+    const minutes = Number(ringMatch[1]);
+    reply.textContent = `Got it. Watching the branch and calling in ${minutes} minute${minutes === 1 ? '' : 's'}.`;
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+    setTimeout(triggerIncomingCall, minutes * 60000);
+  } else {
+    reply.textContent = 'Got it. I will watch it and call if anything slips.';
+  }
   setTimeout(() => document.getElementById('thread').appendChild(reply), 420);
   document.getElementById('thread').scrollTop = 99999;
 }
@@ -304,4 +319,4 @@ if (['home', 'connectors', 'incoming', 'active'].includes(params.get('screen')))
 }
 if (params.get('settings') === 'open') openSettings();
 const ringIn = Number(params.get('ringIn') || 0);
-if (ringIn > 0) setTimeout(() => showScreen('incoming'), ringIn * 1000);
+if (ringIn > 0) setTimeout(triggerIncomingCall, ringIn * 1000);

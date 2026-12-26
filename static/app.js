@@ -18,6 +18,7 @@ let ringGain = null;
 let currentAudio = null;
 let callSocket = null;
 let prefetchedMiloAudio = null;
+let prefetchMiloPromise = null;
 const MILO_OPENING_LINE = "Hey Aman, this is Milo. Your auth PR is still two commits behind. I can watch the branch and ring you again in ten minutes.";
 
 const connectors = [
@@ -153,16 +154,21 @@ function startTimer() {
 }
 function stopTimer() { clearInterval(timerId); timerId = null; }
 
-async function prefetchMiloVoice() {
-  if (!configured || prefetchedMiloAudio) return;
-  try {
-    const res = await fetch('/api/tts', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: MILO_OPENING_LINE })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.audio) prefetchedMiloAudio = data.audio;
-  } catch {}
+function prefetchMiloVoice() {
+  if (!configured || prefetchedMiloAudio) return prefetchMiloPromise;
+  if (!prefetchMiloPromise) {
+    prefetchMiloPromise = (async () => {
+      try {
+        const res = await fetch('/api/tts', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: MILO_OPENING_LINE })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.audio) prefetchedMiloAudio = data.audio;
+      } catch {}
+    })();
+  }
+  return prefetchMiloPromise;
 }
 
 async function speakMilo(text) {
@@ -174,6 +180,10 @@ async function speakMilo(text) {
   voiceStatus.textContent = prefetchedMiloAudio ? 'Sarvam voice ready' : 'Calling Sarvam…';
   try {
     let audioPayload = prefetchedMiloAudio;
+    if (!audioPayload && prefetchMiloPromise) {
+      await prefetchMiloPromise;
+      audioPayload = prefetchedMiloAudio;
+    }
     if (!audioPayload) {
       const res = await fetch('/api/tts', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -185,6 +195,7 @@ async function speakMilo(text) {
     }
     if (currentAudio) currentAudio.pause();
     prefetchedMiloAudio = null;
+    prefetchMiloPromise = null;
     currentAudio = new Audio(`data:audio/wav;base64,${audioPayload}`);
     currentAudio.onplay = () => { voiceStatus.textContent = 'Sarvam voice live'; };
     currentAudio.onended = () => { voiceStatus.textContent = '✓ Sarvam voice completed'; };

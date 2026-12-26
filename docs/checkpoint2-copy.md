@@ -3,6 +3,9 @@
 ## Full name
 Aman Rajput
 
+## Email
+amrajput101@gmail.com
+
 ## Project name
 Milo
 
@@ -23,6 +26,9 @@ It gives Milo a natural voice. When the user accepts a proactive call in the web
 
 ## How have you connected it?
 The browser preview sends Milo's response text to our Python server, which calls Sarvam TTS with the server-side API key and returns audio to the call screen for playback. The key is never exposed to the browser; Saaras speech-to-text support is also wired for short voice notes.
+
+## Link to your 15-second recording of it working
+Paste the public video link here after the final recording is uploaded.
 
 ## Short feature description for the video
 This web-only mobile preview shows Milo receiving a proactive GitHub commitment call; the user accepts, and Milo speaks live with Sarvam's latest TTS model inside the active call screen.

@@ -65,7 +65,7 @@ Chatbots wait for you to open them. **Milo** is a proactive personal agent (in t
 ---
 
 ## 6. Verification Gates
-1. **Latency:** Speech-end -> first `bulbul:v4-flash` audio frame < 900ms; local barge-in stop < 40ms.
+1. **Latency:** Speech-end -> first Sarvam voice audio frame < 900ms; local barge-in stop < 40ms.
 2. **Proactive Ring:** 60s test commitment triggers full-screen `03_incoming_call_dark.png` + Web Push when backgrounded.
 3. **Mid-Call Card:** Live call executes Composio + Context7/Firecrawl in parallel and pushes stacked optical glass card (`04_active_call_dark.png`).
 4. **Pixel Audit:** Side-by-side comparison of rendered app against all 6 PNGs in `mockups/` verifying zero `RULES.md` violations.

@@ -38,9 +38,11 @@ Optional environment setup:
 
 ```bash
 export SARVAM_API_KEY="your-key-here"
+export SARVAM_TTS_MODEL="server-side-model-identifier"
+export SARVAM_STT_MODEL="server-side-model-identifier"
 ```
 
-If the environment variable is absent, open Settings in the app and paste the key there. Do not commit keys or `.env` files.
+If the Sarvam key is absent, open Settings in the app and paste the key there. Model identifiers stay server-side through environment variables or local server data. Do not commit keys, model identifiers, or `.env` files.
 
 ## Verified Checkpoint 2 recording
 

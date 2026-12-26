@@ -54,6 +54,17 @@ def load_key() -> str | None:
         return None
 
 
+def model_names() -> tuple[str | None, str | None]:
+    try:
+        saved = json.loads((DATA / "model-config.json").read_text())
+    except Exception:
+        saved = {}
+    return (
+        os.environ.get("SARVAM_TTS_MODEL") or saved.get("tts"),
+        os.environ.get("SARVAM_STT_MODEL") or saved.get("stt"),
+    )
+
+
 async def status(request):
     return JSONResponse({"sarvamConfigured": bool(load_key())})
 
@@ -88,10 +99,13 @@ async def tts(request):
     text = str(payload.get("text", "")).strip()[:2400]
     if not text:
         return JSONResponse({"error": "Text is required."}, status_code=400)
+    tts_model, _ = model_names()
+    if not tts_model:
+        return JSONResponse({"error": "Voice model is not configured on the server."}, status_code=500)
     body = {
         "text": text,
         "language_code": payload.get("language_code") or "en-IN",
-        "model": "bulbul:v4-flash",
+        "model": tts_model,
         "speaker": payload.get("speaker") or "simran_en_customer",
         "speech_sample_rate": 24000,
         "output_audio_codec": "wav",
@@ -151,12 +165,15 @@ async def stt(request):
         return JSONResponse({"error": "Invalid audio payload."}, status_code=400)
     if not audio or len(audio) > 8_000_000:
         return JSONResponse({"error": "Audio is empty or too large."}, status_code=400)
+    _, stt_model = model_names()
+    if not stt_model:
+        return JSONResponse({"error": "Speech model is not configured on the server."}, status_code=500)
     try:
         response = requests.post(
             SARVAM_STT_URL,
             headers={"api-subscription-key": key},
             files={"file": ("milo-note.webm", audio, payload.get("mime") or "audio/webm")},
-            data={"model": "saaras:v4", "mode": "transcribe"},
+            data={"model": stt_model, "mode": "transcribe"},
             timeout=35,
         )
     except requests.RequestException:

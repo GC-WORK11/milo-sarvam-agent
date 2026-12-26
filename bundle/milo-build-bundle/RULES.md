@@ -44,6 +44,6 @@
 
 ## 4. Architecture, Budget & Security Rules
 - **Zero Cellular Cost:** Proactive outbound calls MUST work at ₹0 cellular cost via PWA + Web Push + Service Worker + Full-Screen Incoming Call Overlay + WebSockets.
-- **Sarvam Credit Protection:** Client-side C/WASM Silero VAD MUST gate audio uplink so silence is never billed to Sarvam `saaras:v4`. Live credit meter MUST track estimated ₹ spend against the 1,000-credit budget.
+- **Sarvam Credit Protection:** Client-side C/WASM Silero VAD MUST gate audio uplink so silence is never billed to Sarvam speech-to-text. Live credit meter MUST track estimated ₹ spend against the 1,000-credit budget.
 - **BYO Credentials Security:** All user-supplied API keys (Sarvam, OpenAI, Anthropic, Gemini, Groq, Composio, Firecrawl) MUST be encrypted at rest (AES-256-GCM), never logged, never committed to git, and never sent back to the browser.
 - **Deterministic Mutation Gate:** Read-only connector calls run autonomously; external state mutations (send email, rollback deploy, delete event) require verbal confirmation or 1-tap card button approval (`Rollback`, `Connect`, etc.).

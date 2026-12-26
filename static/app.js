@@ -15,6 +15,7 @@ let timerId = null;
 let callStartedAt = null;
 let ringOscillator = null;
 let ringGain = null;
+let sharedAudioContext = null;
 let currentAudio = null;
 let callSocket = null;
 let prefetchedMiloAudio = null;
@@ -110,10 +111,21 @@ async function saveKey() {
   }
 }
 
+function getAudioContext() {
+  if (!sharedAudioContext) sharedAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+  return sharedAudioContext;
+}
+
+document.addEventListener('pointerdown', () => {
+  try { getAudioContext().resume().catch(() => {}); } catch {}
+}, { passive: true });
+
 function startRingtone() {
   try {
+    if (ringOscillator) return;
     if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = getAudioContext();
+    ctx.resume().catch(() => {});
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
@@ -137,7 +149,7 @@ function startRingtone() {
 function stopRingtone() {
   if (!ringOscillator) return;
   clearInterval(ringOscillator.interval);
-  try { ringOscillator.osc.stop(); ringOscillator.ctx.close(); } catch {}
+  try { ringOscillator.osc.stop(); } catch {}
   ringOscillator = null;
 }
 

@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import json
 import os
 import secrets
@@ -103,6 +104,15 @@ async def tts(request):
         "temperature": 0.45,
         "enable_preprocessing": True,
     }
+    cache_key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    cache_file = DATA / "tts-cache" / f"{cache_key}.wav"
+    if cache_file.exists():
+        return JSONResponse({
+            "audio": base64.b64encode(cache_file.read_bytes()).decode(),
+            "codec": "wav",
+            "cached": True,
+            "model": "bulbul:v4-flash",
+        })
     try:
         response = requests.post(
             SARVAM_TTS_URL,
@@ -123,7 +133,10 @@ async def tts(request):
     if not audios:
         return JSONResponse({"error": "Sarvam returned no audio."}, status_code=502)
     try:
-        (DATA / "last_tts.wav").write_bytes(base64.b64decode(audios[0]))
+        audio_bytes = base64.b64decode(audios[0])
+        (DATA / "last_tts.wav").write_bytes(audio_bytes)
+        cache_file.parent.mkdir(exist_ok=True)
+        cache_file.write_bytes(audio_bytes)
     except Exception:
         pass
     return JSONResponse({

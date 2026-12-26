@@ -42,6 +42,10 @@ export SARVAM_API_KEY="your-key-here"
 
 If the environment variable is absent, open Settings in the app and paste the key there. Do not commit keys or `.env` files.
 
+## Verified Checkpoint 2 recording
+
+Public 15-second recording with real Sarvam voice: https://milo-checkpoint2-demo-govindasince2004-6895s-projects.vercel.app/milo-checkpoint2-demo.mp4
+
 ## Demo script
 
 1. Open Milo.

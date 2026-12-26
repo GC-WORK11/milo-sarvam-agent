@@ -13,19 +13,19 @@ Milo
 Stop Procrastinating
 
 ## What problem are you solving, and for whom?
-Every reminder app waits quietly for you to open it, so it is easy to ignore. Builders and students need something that interrupts at the right moment and helps them fix the slipped commitment immediately.
+Every reminder app waits quietly for you to open it, so it is easy to ignore. Milo is for builders and students who need something to step in when a real commitment slips.
 
 ## What are you building to solve it?
-Milo is a native mobile app that calls you like a real person when something slips, tells you what is overdue in a natural voice, and puts the fix in front of you on the call. This Checkpoint 2 slice is the web-only mobile preview, using no phone-line or telephony APIs.
+Milo is a native mobile app that calls you when something slips, tells you what is overdue in a natural voice, and puts the next action in front of you on the call. Checkpoint 2 is a web-only mobile preview; it uses no phone-line or telephony APIs.
 
 ## Which Sarvam product or model are you using?
 Sarvam's latest TTS model
 
 ## What does it do in your project?
-It gives Milo its spoken voice on the call, so the user hears what slipped and what needs attention instead of reading another silent notification.
+It gives Milo its voice. When a call is accepted, Milo speaks the commitment update aloud so the user hears what slipped and what needs attention.
 
 ## How have you connected it?
-When a call is accepted, the browser sends Milo's short response to our server. The server calls Sarvam's latest TTS model and plays the returned voice inside the live call screen. The key stays server-side; no phone-line API is involved.
+When the user accepts a call, the browser sends Milo's short response to our server. The server calls Sarvam's latest TTS model and plays the returned voice inside the live call screen; the API key stays server-side.
 
 ## Link to your 15-second recording of it working
 https://milo-checkpoint2-demo-govindasince2004-6895s-projects.vercel.app/milo-checkpoint2-demo.mp4

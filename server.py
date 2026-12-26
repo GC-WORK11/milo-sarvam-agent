@@ -55,12 +55,7 @@ def load_key() -> str | None:
 
 
 async def status(request):
-    return JSONResponse({
-        "sarvamConfigured": bool(load_key()),
-        "ttsModel": "bulbul:v4-flash",
-        "sttModel": "saaras:v4",
-        "speaker": "simran_en_customer",
-    })
+    return JSONResponse({"sarvamConfigured": bool(load_key())})
 
 
 async def settings_key(request):
@@ -111,7 +106,6 @@ async def tts(request):
             "audio": base64.b64encode(cache_file.read_bytes()).decode(),
             "codec": "wav",
             "cached": True,
-            "model": "bulbul:v4-flash",
         })
     try:
         response = requests.post(
@@ -143,7 +137,6 @@ async def tts(request):
         "audio": audios[0],
         "codec": "wav",
         "requestId": data.get("request_id"),
-        "model": "bulbul:v4-flash",
     })
 
 
@@ -175,7 +168,7 @@ async def stt(request):
             detail = "Sarvam rejected the audio."
         return JSONResponse({"error": detail}, status_code=response.status_code)
     data = response.json()
-    return JSONResponse({"transcript": data.get("transcript", ""), "model": "saaras:v4"})
+    return JSONResponse({"transcript": data.get("transcript", "")})
 
 
 async def last_audio(request):

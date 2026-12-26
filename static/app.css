@@ -397,6 +397,26 @@ svg path[fill], svg rect[fill], svg circle[fill] { stroke: none; }
 .theme-row div button { height: 30px; padding: 0 13px; border-radius: 999px; color: var(--ink-secondary); background: transparent; font-size: 13px; font-weight: 650; }
 .theme-row div button.active { color: var(--ink-primary); background: var(--bg-elevated); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 
+.desktop-preview-caption {
+  position: fixed;
+  left: 22px;
+  bottom: 18px;
+  z-index: 5;
+  color: rgba(255,255,255,.42);
+  font-size: 12px;
+  letter-spacing: -.1px;
+  display: none;
+  pointer-events: none;
+}
+@media (min-width: 520px) {
+  .desktop-preview-caption { display: block; }
+}
+.preview-note {
+  margin: 9px 0 0;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+
 /* Motion */
 .screen.active.home-screen, .screen.active.connectors-screen { animation: screenIn .28s ease both; }
 .screen.active.call-surface { animation: callIn .36s cubic-bezier(.22,1,.36,1) both; }

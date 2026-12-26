@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0D0F" />
+  <title>Milo</title>
+  <link rel="icon" href="/milo-mascot.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main id="app" data-theme="light" data-screen="home">
+    <section class="phone-shell" aria-label="Milo app">
+      <div class="device-status" aria-hidden="true">
+        <span class="device-time">9:41</span>
+        <span class="dynamic-island"></span>
+        <span class="device-icons">
+          <svg viewBox="0 0 20 14"><path d="M1 11h2v3H1zM5 8h2v6H5zM9 5h2v9H9zM13 2h2v12h-2z"/></svg>
+          <svg viewBox="0 0 20 14"><path d="M10 12.2 7.8 10a3.1 3.1 0 0 1 4.4 0L10 12.2Zm-4.2-4.1 1.5 1.5a4.7 4.7 0 0 1 5.4 0l1.5-1.5a6.7 6.7 0 0 0-8.4 0ZM2.6 4.9l1.5 1.5a8.9 8.9 0 0 1 11.8 0l1.5-1.5a10.9 10.9 0 0 0-14.8 0Z"/></svg>
+          <svg viewBox="0 0 25 14"><rect x="1" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="4" width="12" height="6" rx="1.5"/><path d="M22 5v4a2 2 0 0 0 0-4Z"/></svg>
+        </span>
+      </div>
+
+      <section id="homeScreen" class="screen home-screen active" aria-label="Home chat">
+        <header class="topbar">
+          <button class="circle-button glass-button" id="settingsButton" aria-label="Open settings">
+            <span class="hamburger"><i></i><i></i></span>
+          </button>
+          <div class="brand-lockup">
+            <img class="mascot mascot-sm" src="/milo-mascot.png" alt="Milo" />
+            <span>Milo</span>
+          </div>
+          <button class="circle-button glass-button" id="voiceShortcut" aria-label="Start voice call">
+            <svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+          </button>
+        </header>
+
+        <div class="thread" id="thread">
+          <div class="thread-time">Today 9:41 AM</div>
+          <div class="call-log"><svg viewBox="0 0 24 24"><path d="M6.6 3.8c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5 1.3 0 1.8l-1 1c.8 1.8 2.2 3.2 4 4l1-1c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5.3 0 1.8l-1.2 1.2c-.6.6-1.4.8-2.1.5-4.5-1.8-8.1-5.4-9.9-9.9-.3-.7-.1-1.5.5-2.1l1.1-1.3Z"/></svg><span>Voice call · 1m 42s · Moved 2 meetings</span></div>
+          <div class="bubble agent">You asked me to call at 9:30 if the auth PR wasn't pushed yet.</div>
+          <div class="bubble agent">Checked GitHub, still 2 commits behind on <strong>auth-fix</strong>. Want a quick call now, or should I ring in 10 minutes?</div>
+          <div class="bubble-user-wrap"><div class="bubble user">Ring me in 10 if I haven't pushed.</div><div class="delivered">Delivered</div></div>
+          <div class="bubble agent">Got it. Watching the branch and calling at 9:51.</div>
+          <article class="connector-card">
+            <div class="connector-card-head">
+              <span class="app-icon gmail-icon"><svg viewBox="0 0 32 32"><path fill="#EA4335" d="M5 8h22v16H5z" opacity="0"/><path fill="#EA4335" d="m6 9 10 8L26 9v14H6V9Z"/><path fill="#FBBC05" d="M6 9v14h3V12L6 9Z"/><path fill="#34A853" d="M26 9v14h-3V12l3-3Z"/><path fill="#C5221F" d="M6 9v3l10 8 10-8V9l-10 8L6 9Z"/></svg></span>
+              <span><strong>Gmail</strong><small>Catch urgent threads before they slip</small></span>
+            </div>
+            <button class="primary-cta">Connect</button>
+          </article>
+        </div>
+
+        <footer class="home-bottom">
+          <form class="composer" id="composer">
+            <button type="button" class="composer-plus" aria-label="Add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <label class="message-input"><input id="messageInput" autocomplete="off" placeholder="Message Milo" /><button type="button" id="micButton" aria-label="Record voice note"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm6-3a6 6 0 0 1-12 0M12 18v3"/></svg></button></label>
+          </form>
+          <nav class="dock" aria-label="Primary">
+            <button class="dock-item active" data-nav="home" aria-label="Home"><span class="active-pill"></span><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.5Z"/></svg></button>
+            <button class="dock-item" data-nav="call" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M7 4c.6 0 1.1.3 1.4.8l1.5 2.7c.3.6.2 1.3-.3 1.7l-1.2 1c.9 1.9 2.3 3.3 4.2 4.2l1-1.2c.5-.5 1.2-.6 1.8-.3l2.7 1.5c.5.3.8.8.8 1.4v2.1c0 .9-.7 1.6-1.6 1.5C10.7 18.4 5.6 13.3 4.6 6.6c-.1-.9.6-1.6 1.5-1.6H7Z"/></svg></button>
+            <button class="dock-item" data-nav="connectors" aria-label="Connectors"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+          </nav>
+        </footer>
+      </section>
+
+      <section id="connectorsScreen" class="screen connectors-screen" aria-label="Connectors">
+        <header class="topbar connectors-topbar">
+          <button class="circle-button glass-button settings-button-clone" aria-label="Open settings"><span class="hamburger"><i></i><i></i></span></button>
+          <h1>Connectors</h1>
+          <img class="mascot mascot-xs" src="/milo-mascot.png" alt="Milo" />
+        </header>
+        <div class="connectors-scroll">
+          <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input placeholder="Search 500+ apps" /></label>
+          <div class="filter-row" role="listbox" aria-label="Connector categories">
+            <button class="filter active">All</button><button class="filter">Google</button><button class="filter">Code</button><button class="filter">Design</button><button class="filter">MCP</button>
+          </div>
+          <div class="connector-list" id="connectorList"></div>
+        </div>
+        <nav class="dock connectors-dock" aria-label="Primary">
+          <button class="dock-item" data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.5Z"/></svg></button>
+          <button class="dock-item" data-nav="call" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M7 4c.6 0 1.1.3 1.4.8l1.5 2.7c.3.6.2 1.3-.3 1.7l-1.2 1c.9 1.9 2.3 3.3 4.2 4.2l1-1.2c.5-.5 1.2-.6 1.8-.3l2.7 1.5c.5.3.8.8.8 1.4v2.1c0 .9-.7 1.6-1.6 1.5C10.7 18.4 5.6 13.3 4.6 6.6c-.1-.9.6-1.6 1.5-1.6H7Z"/></svg></button>
+          <button class="dock-item active" data-nav="connectors" aria-label="Connectors"><span class="active-pill"></span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+        </nav>
+      </section>
+
+      <section id="incomingScreen" class="screen call-surface incoming-screen" aria-label="Incoming call">
+        <div class="incoming-hero">
+          <img class="mascot mascot-hero" src="/milo-mascot.png" alt="Milo" />
+          <p>Proactive Call</p>
+          <h1>Milo</h1>
+        </div>
+        <div class="call-card-stack incoming-stack">
+          <div class="peek-card"></div>
+          <article class="call-card">
+            <header><span class="mini-app github-mini"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.5c.4.1.6-.2.6-.4v-1.4c-2.3.5-2.8-1-2.8-1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.3.9 1.3.9.8 1.3 2 .9 2.5.7.1-.5.3-.9.6-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.7 7.7 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.5v2.2c0 .2.2.5.6.4A9 9 0 0 0 12 3Z"/></svg></span><span>GitHub · auth-fix</span><time>Due 9:30</time></header>
+            <h2>Auth PR still hasn't been pushed</h2>
+            <p>You asked me to call if it wasn't up by 9:30. Want to push now or move the 10:00 review?</p>
+            <footer><span>2 commits behind main</span><span class="progress"><i></i></span></footer>
+          </article>
+        </div>
+        <div class="quick-actions"><button id="snoozeButton"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M9 3h6"/></svg>Snooze 10m</button><button id="messageInstead"><svg viewBox="0 0 24 24"><path d="M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-4 4V6Z"/></svg>Message</button></div>
+        <div class="native-call-actions">
+          <div><button class="end-circle" id="declineButton" aria-label="Decline"><svg viewBox="0 0 24 24"><path d="M7 13c3-2 7-2 10 0l2-2c-4-3-10-3-14 0l2 2Zm5 5 2-2"/></svg></button><span>Decline</span></div>
+          <div><button class="accept-circle" id="acceptButton" aria-label="Accept"><svg viewBox="0 0 24 24"><path d="M7 4c.6 0 1.1.3 1.4.8l1.5 2.7c.3.6.2 1.3-.3 1.7l-1.2 1c.9 1.9 2.3 3.3 4.2 4.2l1-1.2c.5-.5 1.2-.6 1.8-.3l2.7 1.5c.5.3.8.8.8 1.4v2.1c0 .9-.7 1.6-1.6 1.5C10.7 18.4 5.6 13.3 4.6 6.6c-.1-.9.6-1.6 1.5-1.6H7Z"/></svg></button><span>Accept</span></div>
+        </div>
+      </section>
+
+      <section id="activeScreen" class="screen call-surface active-call-screen" aria-label="Active call">
+        <div class="active-top"><time id="callTimer">00:00</time><div><img class="mascot mascot-md" src="/milo-mascot.png" alt="Milo" /><h1>Milo</h1></div></div>
+        <div class="call-card-stack active-stack">
+          <article class="call-card vercel-card">
+            <header><span class="mini-app vercel-mini"><svg viewBox="0 0 24 24"><path d="m12 5 8 14H4L12 5Z"/></svg></span><span>Vercel · Production</span><time>Failed · 1m ago</time></header>
+            <h2>Build failed on auth-fix</h2>
+            <p>Missing env var STRIPE_WEBHOOK_SECRET in prod. Ready to roll back to #482.</p>
+            <div class="card-actions"><button class="solid-action">Rollback</button><button class="ghost-action">View commit</button></div>
+          </article>
+          <div class="calendar-peek">Calendar · 10:00 Design Review&nbsp;&nbsp;Moved to 10:30</div>
+        </div>
+        <div class="voice-status" id="voiceStatus">Add Sarvam key in Settings</div>
+        <div class="call-controls" aria-label="Call controls">
+          <div><button class="control-circle active-control"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-1a4 4 0 0 1 0 6m2.5-9a7 7 0 0 1 0 12"/></svg></button><span>Audio</span></div>
+          <div><button class="control-circle"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="10" rx="2"/><path d="M9 20h6"/></svg></button><span>Cards</span></div>
+          <div><button class="control-circle"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm6-3a6 6 0 0 1-12 0M12 18v3M4 4l16 16"/></svg></button><span>Mute</span></div>
+          <div><button class="control-circle"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg></button><span>More</span></div>
+          <div><button class="control-circle end-control" id="endCallButton"><svg viewBox="0 0 24 24"><path d="M7 13c3-2 7-2 10 0l2-2c-4-3-10-3-14 0l2 2Zm5 5 2-2"/></svg></button><span>End</span></div>
+          <div><button class="control-circle"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="1.4"/><circle cx="12" cy="7" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="7" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="17" cy="12" r="1.4"/><circle cx="7" cy="17" r="1.4"/><circle cx="12" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></svg></button><span>Keypad</span></div>
+        </div>
+      </section>
+
+      <div class="home-indicator" aria-hidden="true"></div>
+    </section>
+
+    <aside class="settings-sheet" id="settingsSheet" aria-label="Settings">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head"><div><h2>Settings</h2><p>Keys stay encrypted on the server.</p></div><button id="closeSettings" aria-label="Close settings">×</button></div>
+      <label class="field-label">Sarvam API key<input type="password" id="sarvamKeyInput" autocomplete="off" placeholder="Paste key" /></label>
+      <button class="primary-cta save-key" id="saveKeyButton">Save securely</button>
+      <p class="settings-status" id="settingsStatus">Checking Sarvam…</p>
+      <div class="theme-row"><span>Theme</span><div><button id="lightTheme">Light</button><button id="darkTheme">Dark</button></div></div>
+    </aside>
+    <div class="sheet-scrim" id="sheetScrim"></div>
+  </main>
+  <script src="/app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

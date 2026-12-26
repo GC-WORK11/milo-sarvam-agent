@@ -1,0 +1,12 @@
+{
+  "name": "Milo",
+  "short_name": "Milo",
+  "description": "Proactive voice-calling personal agent",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0F",
+  "theme_color": "#0D0D0F",
+  "icons": [
+    { "src": "/milo-mascot.png", "sizes": "193x192", "type": "image/png", "purpose": "any" }
+  ]
+}

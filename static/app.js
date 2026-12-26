@@ -6,6 +6,7 @@ const screens = {
   active: document.getElementById('activeScreen'),
 };
 const voiceStatus = document.getElementById('voiceStatus');
+const voiceWave = document.getElementById('voiceWave');
 const callTimer = document.getElementById('callTimer');
 const settingsSheet = document.getElementById('settingsSheet');
 const sheetScrim = document.getElementById('sheetScrim');
@@ -209,8 +210,8 @@ async function speakMilo(text) {
     prefetchedMiloAudio = null;
     prefetchMiloPromise = null;
     currentAudio = new Audio(`data:audio/wav;base64,${audioPayload}`);
-    currentAudio.onplay = () => { voiceStatus.textContent = 'Sarvam voice live'; };
-    currentAudio.onended = () => { voiceStatus.textContent = '✓ Sarvam voice completed'; };
+    currentAudio.onplay = () => { voiceStatus.textContent = 'Sarvam voice live'; voiceWave.classList.add('speaking'); };
+    currentAudio.onended = () => { voiceStatus.textContent = '✓ Sarvam voice completed'; voiceWave.classList.remove('speaking'); };
     await currentAudio.play();
   } catch (err) {
     voiceStatus.textContent = err.message || 'Sarvam voice failed';

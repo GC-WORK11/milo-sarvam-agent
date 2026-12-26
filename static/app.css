@@ -352,6 +352,16 @@ svg path[fill], svg rect[fill], svg circle[fill] { stroke: none; }
   background: rgba(255,255,255,.075); color: rgba(255,255,255,.5); font-size: 12.2px; text-align: center; white-space: nowrap; overflow: hidden;
 }
 .voice-status { margin: 10px 20px 0; min-height: 20px; text-align: center; color: rgba(255,255,255,.48); font-size: 12.5px; }
+.voice-wave { position: absolute; top: 103px; left: 0; right: 0; height: 20px; display: flex; align-items: center; justify-content: center; gap: 4px; opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.voice-wave.speaking { opacity: .76; }
+.voice-wave i { width: 2.5px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.72); animation: voiceWave .82s ease-in-out infinite; }
+.voice-wave i:nth-child(2) { animation-delay: -.1s; }
+.voice-wave i:nth-child(3) { animation-delay: -.22s; }
+.voice-wave i:nth-child(4) { animation-delay: -.34s; }
+.voice-wave i:nth-child(5) { animation-delay: -.22s; }
+.voice-wave i:nth-child(6) { animation-delay: -.1s; }
+.voice-wave i:nth-child(7) { animation-delay: -.28s; }
+@keyframes voiceWave { 0%,100% { transform: scaleY(.65); } 45% { transform: scaleY(2.25); } }
 .call-controls { margin-top: auto; padding: 18px 45px 38px; display: grid; grid-template-columns: repeat(3,1fr); column-gap: 28px; row-gap: 20px; }
 .call-controls > div { display: flex; flex-direction: column; align-items: center; gap: 7px; color: rgba(255,255,255,.8); font-size: 12px; }
 .control-circle {

@@ -296,3 +296,4 @@ if (['home', 'connectors', 'incoming', 'active'].includes(params.get('screen')))
   showScreen(params.get('screen'));
   if (params.get('screen') === 'active') startTimer();
 }
+if (params.get('settings') === 'open') openSettings();

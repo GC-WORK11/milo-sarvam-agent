@@ -80,7 +80,7 @@ async function refreshStatus() {
     const data = await res.json();
     configured = !!data.sarvamConfigured;
     settingsStatus.textContent = configured ? '✓ Sarvam key saved' : 'Sarvam key not saved';
-    if (!configured) voiceStatus.textContent = 'Add Sarvam key in Settings';
+    voiceStatus.textContent = configured ? 'Ready' : 'Add Sarvam key in Settings';
   } catch {
     settingsStatus.textContent = 'Settings service unavailable';
   }

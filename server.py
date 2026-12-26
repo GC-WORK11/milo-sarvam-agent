@@ -122,6 +122,10 @@ async def tts(request):
     audios = data.get("audios") or []
     if not audios:
         return JSONResponse({"error": "Sarvam returned no audio."}, status_code=502)
+    try:
+        (DATA / "last_tts.wav").write_bytes(base64.b64decode(audios[0]))
+    except Exception:
+        pass
     return JSONResponse({
         "audio": audios[0],
         "codec": "wav",
@@ -161,6 +165,13 @@ async def stt(request):
     return JSONResponse({"transcript": data.get("transcript", ""), "model": "saaras:v4"})
 
 
+async def last_audio(request):
+    path = DATA / "last_tts.wav"
+    if not path.exists():
+        return JSONResponse({"error": "No Sarvam audio has been generated yet."}, status_code=404)
+    return JSONResponse({"audio": base64.b64encode(path.read_bytes()).decode(), "codec": "wav"})
+
+
 async def call_socket(websocket):
     await websocket.accept()
     await websocket.send_json({
@@ -188,6 +199,7 @@ routes = [
     Route("/api/settings/sarvam-key", settings_key, methods=["POST"]),
     Route("/api/tts", tts, methods=["POST"]),
     Route("/api/stt", stt, methods=["POST"]),
+    Route("/api/last-audio", last_audio),
     WebSocketRoute("/ws/call", call_socket),
     Mount("/", app=StaticFiles(directory=ROOT / "static", html=True), name="static"),
 ]

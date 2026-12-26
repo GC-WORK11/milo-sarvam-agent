@@ -286,6 +286,12 @@ function wire() {
   document.querySelector('.connector-card .primary-cta').addEventListener('click', event => {
     event.currentTarget.textContent = '✓ Connected';
   });
+  document.querySelector('.solid-action').addEventListener('click', event => {
+    const card = event.currentTarget.closest('.vercel-card');
+    card.querySelector('h2').textContent = 'Rollback ready';
+    card.querySelector('p').textContent = 'Nothing has changed yet. Confirm once and Milo will roll production back to #482.';
+    event.currentTarget.textContent = 'Confirm rollback';
+  });
 }
 
 wire();
@@ -297,3 +303,5 @@ if (['home', 'connectors', 'incoming', 'active'].includes(params.get('screen')))
   if (params.get('screen') === 'active') startTimer();
 }
 if (params.get('settings') === 'open') openSettings();
+const ringIn = Number(params.get('ringIn') || 0);
+if (ringIn > 0) setTimeout(() => showScreen('incoming'), ringIn * 1000);

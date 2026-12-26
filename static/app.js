@@ -82,7 +82,7 @@ async function refreshStatus() {
     const data = await res.json();
     configured = !!data.sarvamConfigured;
     settingsStatus.textContent = configured ? '✓ Sarvam key saved' : 'Sarvam key not saved';
-    voiceStatus.textContent = configured ? 'Ready' : 'Add Sarvam key in Settings';
+    voiceStatus.textContent = configured ? '' : 'Add Sarvam key in Settings';
   } catch {
     settingsStatus.textContent = 'Settings service unavailable';
   }
@@ -105,7 +105,7 @@ async function saveKey() {
     configured = true;
     prefetchMiloVoice();
     settingsStatus.textContent = '✓ Sarvam key saved';
-    voiceStatus.textContent = 'Ready';
+    voiceStatus.textContent = '';
   } else {
     settingsStatus.textContent = data.error || 'Could not save key';
   }

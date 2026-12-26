@@ -1,4 +1,4 @@
-const CACHE = 'milo-v7';
+const CACHE = 'milo-v8';
 const ASSETS = ['/', '/app.css', '/app.js', '/milo-mascot.png', '/manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

@@ -144,6 +144,7 @@
     </aside>
     <div class="sheet-scrim" id="sheetScrim"></div>
   </main>
+  <script>if ('serviceWorker' in navigator && !location.hostname.endsWith('preview.devinapps.com')) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
   <script src="/app.js"></script>
 </body>
 </html>
